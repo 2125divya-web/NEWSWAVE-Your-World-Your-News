@@ -1,0 +1,2763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEWSWAVE – Your World, Your News</title>
+  <style>
+    /* ==========================================================================
+       1. GOOGLE FONTS & DESIGN TOKENS
+       ========================================================================== */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,700;0,900;1,400&display=swap');
+
+    :root {
+      /* Primary Brand Palette: Navy Blue, White, Black, Red */
+      --navy-deep: #07111f;
+      --navy-primary: #0b192c;
+      --navy-mid: #162a45;
+      --crimson-red: #d90429;
+      --crimson-dark: #a60320;
+      --ink-black: #111827;
+      --slate-body: #374151;
+      --slate-muted: #6b7280;
+      --white: #ffffff;
+      --bg-page: #f4f6f9;
+      --bg-editorial: #fbf9f5;
+      --border-light: #e5e7eb;
+      --border-strong: #d1d5db;
+
+      /* Typography */
+      --font-serif: 'Merriweather', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      /* Layout & Elevation */
+      --container-max: 1340px;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 4px 18px rgba(11, 25, 44, 0.06);
+      --shadow-hover: 0 14px 30px rgba(11, 25, 44, 0.13);
+      --transition: all 0.26s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--ink-black);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       3. TOP UTILITY STRIP & STICKY NAVIGATION BAR
+       ========================================================================== */
+    .utility-bar {
+      background-color: var(--navy-deep);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 7px 0;
+    }
+
+    .utility-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .utility-date {
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .utility-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .utility-links a:hover {
+      color: var(--white);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--white);
+      border-bottom: 3px solid var(--navy-primary);
+      box-shadow: 0 4px 20px rgba(7, 17, 31, 0.08);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 76px;
+    }
+
+    /* NEWSWAVE Logo */
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .logo-emblem {
+      width: 40px;
+      height: 40px;
+      background-color: var(--navy-primary);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-emblem::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background-color: var(--crimson-red);
+    }
+
+    .logo-emblem span {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--white);
+      letter-spacing: -1px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: var(--navy-primary);
+    }
+
+    .brand-title em {
+      font-style: normal;
+      color: var(--crimson-red);
+    }
+
+    .brand-tagline {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--slate-muted);
+      margin-top: 2px;
+    }
+
+    /* Navigation Menu Links */
+    .nav-toggle-input {
+      display: none;
+    }
+
+    .nav-toggle-label {
+      display: none;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy-primary);
+      cursor: pointer;
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--crimson-red);
+      background-color: #fef2f2;
+    }
+
+    /* Header Right: Search + Subscribe */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .header-search {
+      position: relative;
+      width: 195px;
+    }
+
+    .header-search input {
+      width: 100%;
+      padding: 8px 14px 8px 34px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--ink-black);
+      background-color: var(--bg-page);
+      transition: var(--transition);
+    }
+
+    .header-search input:focus {
+      outline: none;
+      border-color: var(--navy-primary);
+      background-color: var(--white);
+      box-shadow: 0 0 0 3px rgba(11, 25, 44, 0.12);
+    }
+
+    .header-search .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.82rem;
+      color: var(--slate-muted);
+      pointer-events: none;
+    }
+
+    .btn-subscribe {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      background-color: var(--crimson-red);
+      color: var(--white);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      border-radius: var(--radius-pill);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-subscribe:hover {
+      background-color: var(--crimson-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(217, 4, 41, 0.32);
+    }
+
+    /* ==========================================================================
+       4. BREAKING NEWS TICKER BANNER (PURE CSS ANIMATION)
+       ========================================================================== */
+    .breaking-bar {
+      background-color: var(--navy-primary);
+      color: var(--white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .breaking-inner {
+      display: flex;
+      align-items: center;
+      height: 44px;
+    }
+
+    .breaking-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--crimson-red);
+      color: var(--white);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0 18px;
+      height: 100%;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--white);
+      border-radius: 50%;
+      animation: pulseBeacon 1.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseBeacon {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    .ticker-viewport {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      gap: 48px;
+      animation: tickerMarquee 34s linear infinite;
+    }
+
+    .ticker-viewport:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-item {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .ticker-item strong {
+      color: #fda4af;
+      font-weight: 800;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .ticker-item:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       5. SHARED EDITORIAL SECTION HEADERS & BADGES
+       ========================================================================== */
+    .section-spacing {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border-strong);
+      position: relative;
+    }
+
+    .section-head::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 84px;
+      height: 3px;
+      background-color: var(--crimson-red);
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      color: var(--crimson-red);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+      font-weight: 900;
+      color: var(--navy-primary);
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+    }
+
+    .section-more {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .section-more:hover {
+      color: var(--crimson-red);
+    }
+
+    .cat-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      border-radius: 4px;
+      background-color: var(--crimson-red);
+      color: var(--white);
+    }
+
+    .cat-pill.navy {
+      background-color: var(--navy-primary);
+    }
+
+    .cat-pill.ink {
+      background-color: var(--ink-black);
+    }
+
+    .byline-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--slate-muted);
+      font-weight: 500;
+    }
+
+    .byline-meta strong {
+      color: var(--ink-black);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       6. HERO SECTION – TOP HEADLINES ("TOP STORIES")
+       ========================================================================== */
+    .hero-section {
+      padding: 36px 0 44px;
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .top-stories-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    /* Main Featured Lead Story */
+    .lead-story-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .lead-story-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-3px);
+    }
+
+    .lead-image-wrap {
+      position: relative;
+      height: 390px;
+      overflow: hidden;
+    }
+
+    .lead-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+
+    .lead-story-card:hover .lead-image-wrap img {
+      transform: scale(1.04);
+    }
+
+    .lead-image-overlay {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .lead-body {
+      padding: 26px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .lead-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      font-weight: 900;
+      color: var(--ink-black);
+      line-height: 1.24;
+      margin-bottom: 12px;
+      transition: var(--transition);
+    }
+
+    .lead-story-card:hover .lead-headline {
+      color: var(--navy-primary);
+    }
+
+    .lead-excerpt {
+      font-size: 0.98rem;
+      color: var(--slate-body);
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .lead-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      background-color: var(--navy-primary);
+      color: var(--white);
+      font-size: 0.86rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--crimson-red);
+      transform: translateX(2px);
+    }
+
+    /* Secondary Stacked Stories */
+    .secondary-stories {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      justify-content: space-between;
+    }
+
+    .sub-story-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 16px;
+      align-items: center;
+      transition: var(--transition);
+    }
+
+    .sub-story-card:hover {
+      background-color: var(--white);
+      border-color: var(--navy-primary);
+      box-shadow: var(--shadow-card);
+      transform: translateX(4px);
+    }
+
+    .sub-story-thumb {
+      width: 132px;
+      height: 112px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .sub-story-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .sub-story-card:hover .sub-story-thumb img {
+      transform: scale(1.06);
+    }
+
+    .sub-story-content .cat-pill {
+      margin-bottom: 7px;
+      font-size: 0.65rem;
+      padding: 3px 8px;
+    }
+
+    .sub-story-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1.32;
+      margin-bottom: 7px;
+      transition: var(--transition);
+    }
+
+    .sub-story-card:hover .sub-story-title {
+      color: var(--crimson-red);
+    }
+
+    /* ==========================================================================
+       7. NEWS CATEGORIES ("EXPLORE NEWS CATEGORIES" – 8 CARDS)
+       ========================================================================== */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .category-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .category-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: var(--navy-primary);
+      transition: var(--transition);
+    }
+
+    .category-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--navy-primary);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .category-card:hover::before {
+      background-color: var(--crimson-red);
+      width: 6px;
+    }
+
+    .cat-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-md);
+      background-color: #eef2ff;
+      color: var(--navy-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .category-card:hover .cat-icon-box {
+      background-color: var(--navy-primary);
+      color: var(--white);
+    }
+
+    .cat-card-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink-black);
+      margin-bottom: 2px;
+    }
+
+    .cat-card-count {
+      font-size: 0.78rem;
+      color: var(--slate-muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       8. FEATURED ARTICLES ("FEATURED ARTICLES" – 4 CARDS)
+       ========================================================================== */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .article-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .article-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+    }
+
+    .article-card-img {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+    }
+
+    .article-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .article-card:hover .article-card-img img {
+      transform: scale(1.06);
+    }
+
+    .article-card-img .cat-pill {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+    }
+
+    .article-card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .article-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1.35;
+      margin-bottom: 10px;
+      transition: var(--transition);
+    }
+
+    .article-card:hover .article-card-title {
+      color: var(--crimson-red);
+    }
+
+    .article-card-desc {
+      font-size: 0.87rem;
+      color: var(--slate-body);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .article-card-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .read-time-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--slate-muted);
+      font-weight: 600;
+    }
+
+    .read-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--navy-primary);
+      transition: var(--transition);
+    }
+
+    .read-more-link:hover {
+      color: var(--crimson-red);
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       9. TWO-COLUMN EDITORIAL LAYOUT (MAIN NEWS + STICKY SIDEBAR)
+       ========================================================================== */
+    .editorial-two-col {
+      display: grid;
+      grid-template-columns: 2.15fr 1fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .main-news-column {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      min-width: 0;
+    }
+
+    /* 6. Latest News Vertical Feed */
+    .latest-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .latest-item {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 20px;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+
+    .latest-item:hover {
+      border-color: var(--navy-primary);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .latest-thumb {
+      width: 210px;
+      height: 148px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .latest-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .latest-item:hover .latest-thumb img {
+      transform: scale(1.05);
+    }
+
+    .latest-content .cat-pill {
+      margin-bottom: 8px;
+    }
+
+    .latest-title {
+      font-family: var(--font-serif);
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1.32;
+      margin-bottom: 8px;
+      transition: var(--transition);
+    }
+
+    .latest-item:hover .latest-title {
+      color: var(--crimson-red);
+    }
+
+    .latest-summary {
+      font-size: 0.89rem;
+      color: var(--slate-body);
+      margin-bottom: 10px;
+    }
+
+    /* 9. Technology & Innovation Section (3 Cards) */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .tech-card {
+      background-color: var(--navy-primary);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+
+    .tech-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 32px rgba(11, 25, 44, 0.25);
+    }
+
+    .tech-card-img {
+      height: 165px;
+      overflow: hidden;
+    }
+
+    .tech-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .tech-card:hover .tech-card-img img {
+      transform: scale(1.06);
+    }
+
+    .tech-card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tech-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .tech-card-desc {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .tech-card-meta {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+
+    .tech-read-link {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #fda4af;
+      transition: var(--transition);
+    }
+
+    .tech-read-link:hover {
+      color: var(--white);
+    }
+
+    /* 10. Opinion & Editorial Section */
+    .opinion-wrapper {
+      background-color: var(--bg-editorial);
+      border: 1px solid #e7e2d8;
+      border-top: 4px solid var(--navy-primary);
+      border-radius: var(--radius-md);
+      padding: 26px;
+    }
+
+    .opinion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .opinion-card {
+      background-color: var(--white);
+      border: 1px solid #e7e2d8;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .opinion-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+      border-color: var(--crimson-red);
+    }
+
+    .opinion-img {
+      height: 145px;
+      overflow: hidden;
+    }
+
+    .opinion-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .opinion-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .opinion-quote-mark {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      line-height: 1;
+      color: var(--crimson-red);
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .opinion-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .opinion-desc {
+      font-size: 0.83rem;
+      color: var(--slate-body);
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .opinion-author {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* ==========================================================================
+       10. SIDEBAR SECTION (TRENDING, MOST READ, TAGS, NEWSLETTER)
+       ========================================================================== */
+    .sidebar {
+      position: sticky;
+      top: 94px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .sidebar-widget {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .widget-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--navy-primary);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--border-light);
+      position: relative;
+    }
+
+    .widget-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 48px;
+      height: 2px;
+      background-color: var(--crimson-red);
+    }
+
+    /* Trending News (5 Items with Rank & Thumbnail) */
+    .trending-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .trending-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .trending-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .trend-rank {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--crimson-red);
+      min-width: 28px;
+    }
+
+    .trend-thumb {
+      width: 62px;
+      height: 54px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .trend-headline {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1.32;
+      transition: var(--transition);
+    }
+
+    .trending-item:hover .trend-headline {
+      color: var(--crimson-red);
+    }
+
+    /* Most Read Articles */
+    .most-read-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .most-read-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--slate-body);
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-strong);
+      transition: var(--transition);
+    }
+
+    .most-read-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .most-read-item:hover {
+      color: var(--navy-primary);
+    }
+
+    .bullet-arrow {
+      color: var(--crimson-red);
+      font-weight: 900;
+    }
+
+    /* Popular Tags */
+    .tags-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-pill {
+      padding: 6px 13px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      transition: var(--transition);
+    }
+
+    .tag-pill:hover {
+      background-color: var(--navy-primary);
+      border-color: var(--navy-primary);
+      color: var(--white);
+    }
+
+    /* Sidebar Newsletter Box */
+    .sidebar-newsletter {
+      background: linear-gradient(145deg, var(--navy-primary), var(--navy-mid));
+      color: var(--white);
+      border: none;
+    }
+
+    .sidebar-newsletter .widget-title {
+      color: var(--white);
+      border-bottom-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .sidebar-newsletter p {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .sidebar-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-form input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+
+    .sidebar-form input::placeholder {
+      color: #cbd5e1;
+    }
+
+    .sidebar-form input:focus {
+      outline: none;
+      border-color: var(--white);
+      background-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .sidebar-form button {
+      width: 100%;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--crimson-red);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .sidebar-form button:hover {
+      background-color: var(--crimson-dark);
+    }
+
+    /* ==========================================================================
+       11. AUTHOR INFORMATION SECTION ("MEET OUR JOURNALISTS")
+       ========================================================================== */
+    .journalists-section {
+      background-color: var(--white);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .journalists-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .journalist-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .journalist-card:hover {
+      background-color: var(--white);
+      border-color: var(--navy-primary);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-4px);
+    }
+
+    .journalist-avatar {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 16px;
+      border: 3px solid var(--crimson-red);
+      padding: 2px;
+      background-color: var(--white);
+    }
+
+    .journalist-name {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--ink-black);
+      margin-bottom: 4px;
+    }
+
+    .journalist-role {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--crimson-red);
+      margin-bottom: 12px;
+    }
+
+    .journalist-bio {
+      font-size: 0.87rem;
+      color: var(--slate-body);
+      margin-bottom: 18px;
+    }
+
+    .journalist-socials {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .j-social-link {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--white);
+      border: 1px solid var(--border-strong);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      transition: var(--transition);
+    }
+
+    .j-social-link:hover {
+      background-color: var(--navy-primary);
+      border-color: var(--navy-primary);
+      color: var(--white);
+    }
+
+    /* ==========================================================================
+       12. FULL-WIDTH NEWSLETTER BANNER
+       ========================================================================== */
+    .newsletter-banner-section {
+      padding: 48px 0;
+    }
+
+    .newsletter-banner {
+      background: linear-gradient(115deg, var(--navy-deep) 0%, var(--navy-primary) 62%, #291124 100%);
+      border-radius: var(--radius-lg);
+      padding: 46px 42px;
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 30px;
+      align-items: center;
+      border-left: 6px solid var(--crimson-red);
+      box-shadow: 0 20px 40px rgba(7, 17, 31, 0.22);
+    }
+
+    .newsletter-banner h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .newsletter-banner p {
+      font-size: 0.96rem;
+      color: #cbd5e1;
+    }
+
+    .banner-form-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .banner-input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .banner-input-row input {
+      flex: 1;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: var(--white);
+      color: var(--ink-black);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .banner-input-row input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(217, 4, 41, 0.4);
+    }
+
+    .banner-input-row button {
+      padding: 14px 26px;
+      background-color: var(--crimson-red);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.92rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .banner-input-row button:hover {
+      background-color: var(--crimson-dark);
+    }
+
+    .form-disclaimer {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    /* ==========================================================================
+       13. FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--navy-deep);
+      color: #cbd5e1;
+      padding-top: 56px;
+      border-top: 4px solid var(--crimson-red);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 36px;
+      padding-bottom: 42px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand .brand-title {
+      color: var(--white);
+    }
+
+    .footer-brand .brand-tagline {
+      color: #94a3b8;
+    }
+
+    .footer-desc {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      margin: 16px 0 20px;
+      max-width: 340px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      transition: var(--transition);
+    }
+
+    .footer-social-btn:hover {
+      background-color: var(--crimson-red);
+      transform: translateY(-2px);
+    }
+
+    .footer-col-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 0.86rem;
+      color: #94a3b8;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+      padding-left: 4px;
+    }
+
+    .footer-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: #94a3b8;
+    }
+
+    .footer-bottom {
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-legal a:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       14. RESPONSIVE DESIGN (DESKTOP, TABLET, MOBILE)
+       ========================================================================== */
+    @media (max-width: 1180px) {
+      .nav-menu {
+        gap: 2px;
+      }
+
+      .nav-link {
+        padding: 7px 8px;
+        font-size: 0.82rem;
+      }
+
+      .header-search {
+        width: 155px;
+      }
+
+      .featured-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-toggle-label {
+        display: inline-flex;
+      }
+
+      .navbar {
+        flex-wrap: wrap;
+        padding: 12px 0;
+      }
+
+      .nav-menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        background-color: var(--bg-page);
+        padding: 14px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-light);
+        order: 4;
+      }
+
+      .nav-toggle-input:checked ~ .nav-menu {
+        display: flex;
+      }
+
+      .nav-link {
+        width: 100%;
+      }
+
+      .top-stories-grid,
+      .editorial-two-col,
+      .newsletter-banner {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .tech-grid,
+      .opinion-grid,
+      .journalists-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 660px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-search {
+        display: none;
+      }
+
+      .lead-image-wrap {
+        height: 240px;
+      }
+
+      .sub-story-card,
+      .latest-item {
+        grid-template-columns: 1fr;
+      }
+
+      .sub-story-thumb,
+      .latest-thumb {
+        width: 100%;
+        height: 185px;
+      }
+
+      .categories-grid,
+      .featured-grid,
+      .tech-grid,
+      .opinion-grid,
+      .journalists-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .newsletter-banner {
+        padding: 28px 22px;
+      }
+
+      .banner-input-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Edition Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span class="utility-date">Saturday, November 28, 2026 • Global Digital Edition</span>
+      <div class="utility-links">
+        <a href="#top-stories">Today's Paper</a>
+        <a href="#opinion">Editorial Board</a>
+        <a href="#journalists">Newsroom</a>
+        <a href="#newsletter-banner">Alerts</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       1. NAVIGATION BAR
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Primary Editorial Navigation">
+        <!-- NEWSWAVE Logo -->
+        <a href="#home" class="brand-logo">
+          <div class="logo-emblem" aria-hidden="true"><span>N</span></div>
+          <div class="brand-text">
+            <span class="brand-title">NEWS<em>WAVE</em></span>
+            <span class="brand-tagline">Your World, Your News</span>
+          </div>
+        </a>
+
+        <!-- Mobile Menu Toggle (Pure CSS) -->
+        <input type="checkbox" id="nav-drawer" class="nav-toggle-input" aria-label="Toggle Menu" />
+        <label for="nav-drawer" class="nav-toggle-label" aria-label="Open Navigation Menu">☰</label>
+
+        <!-- Primary Navigation Anchor Links -->
+        <ul class="nav-menu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#world" class="nav-link">World</a></li>
+          <li><a href="#politics" class="nav-link">Politics</a></li>
+          <li><a href="#technology" class="nav-link">Technology</a></li>
+          <li><a href="#business" class="nav-link">Business</a></li>
+          <li><a href="#sports" class="nav-link">Sports</a></li>
+          <li><a href="#entertainment" class="nav-link">Entertainment</a></li>
+          <li><a href="#health" class="nav-link">Health</a></li>
+        </ul>
+
+        <!-- Search Bar & Subscribe Button -->
+        <div class="nav-actions">
+          <div class="header-search" role="search">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" placeholder="Search headlines..." aria-label="Search headlines" />
+          </div>
+          <a href="#newsletter-banner" class="btn-subscribe">Subscribe</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. BREAKING NEWS TICKER SECTION (PURE CSS)
+       ======================================================================== -->
+  <section class="breaking-bar" aria-label="Breaking News Ticker">
+    <div class="container breaking-inner">
+      <div class="breaking-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Breaking News</span>
+      </div>
+      <div class="ticker-viewport">
+        <div class="ticker-track">
+          <a href="#top-stories" class="ticker-item">
+            <strong>Live Summit:</strong> Global Climate &amp; Clean Grid Accord signed by 64 nations in Geneva with binding 2035 targets.
+          </a>
+          <a href="#technology" class="ticker-item">
+            <strong>Tech Breakthrough:</strong> Next-generation solid-state battery labs achieve 1,200 km EV range in independent trials.
+          </a>
+          <a href="#business" class="ticker-item">
+            <strong>Markets:</strong> Asia-Pacific technology and renewable energy indices rally 2.8% following semiconductor trade pact.
+          </a>
+          <a href="#sports" class="ticker-item">
+            <strong>Championship:</strong> Record attendance expected for tonight's international test series finale under floodlights.
+          </a>
+          <!-- Duplicated items for seamless continuous CSS marquee loop -->
+          <a href="#top-stories" class="ticker-item">
+            <strong>Live Summit:</strong> Global Climate &amp; Clean Grid Accord signed by 64 nations in Geneva with binding 2035 targets.
+          </a>
+          <a href="#technology" class="ticker-item">
+            <strong>Tech Breakthrough:</strong> Next-generation solid-state battery labs achieve 1,200 km EV range in independent trials.
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="home">
+    <!-- ======================================================================
+         3. HERO SECTION – TOP HEADLINES ("TOP STORIES")
+         ====================================================================== -->
+    <section id="top-stories" class="hero-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Front Page Dispatch</span>
+            <h1 class="section-title">Top Stories</h1>
+          </div>
+          <a href="#latest-news" class="section-more">All Latest Coverage →</a>
+        </div>
+
+        <div class="top-stories-grid">
+          <!-- Large Main Featured Story -->
+          <article id="world" class="lead-story-card">
+            <div class="lead-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80"
+                alt="International diplomatic assembly hall during global summit"
+              />
+              <div class="lead-image-overlay">
+                <span class="cat-pill">World Affairs</span>
+                <span class="cat-pill navy">Cover Story</span>
+              </div>
+            </div>
+
+            <div class="lead-body">
+              <h2 class="lead-headline">
+                Nations Forge Historic Clean-Grid &amp; Maritime Trade Compact at Geneva Summit
+              </h2>
+              <p class="lead-excerpt">
+                Diplomats and energy ministers from 64 countries finalized a landmark cross-border power-sharing framework early Saturday, committing $420 billion toward subsea high-voltage interconnectors and resilient supply corridors over the next decade.
+              </p>
+
+              <div class="lead-footer">
+                <div class="byline-meta">
+                  <span>By <strong>Eleanor Vance</strong></span>
+                  <span>•</span>
+                  <span>November 28, 2026</span>
+                  <span>•</span>
+                  <span>6 min read</span>
+                </div>
+                <a href="#featured-articles" class="btn-primary">Read Full Story →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3 Smaller Headline Articles Beside Main Story -->
+          <div class="secondary-stories">
+            <!-- Secondary Story 1 -->
+            <article id="politics" class="sub-story-card">
+              <div class="sub-story-thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=500&q=80"
+                  alt="Parliament dome against dramatic morning sky"
+                />
+              </div>
+              <div class="sub-story-content">
+                <span class="cat-pill navy">Politics</span>
+                <h3 class="sub-story-title">
+                  Bipartisan Infrastructure &amp; Digital Public Goods Bill Clears Final Committee Vote
+                </h3>
+                <div class="byline-meta">
+                  <span><strong>Marcus Sterling</strong></span>
+                  <span>•</span>
+                  <span>Nov 28, 2026</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Secondary Story 2 -->
+            <article id="business" class="sub-story-card">
+              <div class="sub-story-thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=500&q=80"
+                  alt="Financial market trading floor and global stock indices"
+                />
+              </div>
+              <div class="sub-story-content">
+                <span class="cat-pill">Business</span>
+                <h3 class="sub-story-title">
+                  Central Banks Signal Measured Rate Stability as Manufacturing Output Rebounds
+                </h3>
+                <div class="byline-meta">
+                  <span><strong>Priya Nair</strong></span>
+                  <span>•</span>
+                  <span>Nov 28, 2026</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Secondary Story 3 -->
+            <article id="sports" class="sub-story-card">
+              <div class="sub-story-thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=500&q=80"
+                  alt="Packed stadium under bright evening floodlights"
+                />
+              </div>
+              <div class="sub-story-content">
+                <span class="cat-pill ink">Sports</span>
+                <h3 class="sub-story-title">
+                  Champions Cup Final Set After Dramatic Extra-Time Comeback in Front of 85,000 Fans
+                </h3>
+                <div class="byline-meta">
+                  <span><strong>Devon Brooks</strong></span>
+                  <span>•</span>
+                  <span>Nov 28, 2026</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. NEWS CATEGORIES ("EXPLORE NEWS CATEGORIES" – 8 CATEGORIES)
+         ====================================================================== -->
+    <section id="categories" class="section-spacing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Desks &amp; Beats</span>
+            <h2 class="section-title">Explore News Categories</h2>
+          </div>
+        </div>
+
+        <div class="categories-grid">
+          <a href="#world" class="category-card">
+            <div class="cat-icon-box" aria-hidden="true">🌍</div>
+            <div>
+              <h3 class="cat-card-title">World News</h3>
+              <span class="cat-card-count">148 Articles Today</span>
+            </div>
+          </a>
+
+          <a href="#politics" class="category-card">
+            <div class="cat-icon-box" aria-hidden="true">🏛️</div>
+            <div>
+              <h3 class="cat-card-title">Politics</h3>
+              <span class="cat-card-count">92 Articles Today</span>
+            </div>
+          </a>
+
+          <a href="#technology" class="category-card">
+            <div class="cat-icon-box" aria-hidden="true">💻</div>
+            <div>
+              <h3 class="cat-card-title">Technology</h3>
+              <span class="cat-card-count">116 Articles Today</span>
+            </div>
+          </a>
+
+          <a href="#business" class="category-card">
+            <div class="cat-icon-box" aria-hidden="true">📈</div>
+            <div>
+              <h3 class="cat-card-title">Business</h3>
+              <span class="cat-card-count">104 Articles Today</span>
+            </div>
+          </a>
+
+          <a href="#sports" class="category-card">
+            <div class="cat-icon-box" aria-hidden="true">🏆</div>
+            <div>
+              <h3 class="cat-card-title">Sports</h3>
+              <span class="cat-card-count">87 Articles Today</span>
+            </div>
+          </a>
+
+          <a href="#entertainment" class="category-card">
+            <div class="cat-icon-box" aria-hidden="true">🎬</div>
+            <div>
+              <h3 class="cat-card-title">Entertainment</h3>
+              <span class="cat-card-count">74 Articles Today</span>
+            </div>
+          </a>
+
+          <a href="#health" class="category-card">
+            <div class="cat-icon-box" aria-hidden="true">🩺</div>
+            <div>
+              <h3 class="cat-card-title">Health</h3>
+              <span class="cat-card-count">63 Articles Today</span>
+            </div>
+          </a>
+
+          <a href="#latest-news" class="category-card">
+            <div class="cat-icon-box" aria-hidden="true">🎓</div>
+            <div>
+              <h3 class="cat-card-title">Education</h3>
+              <span class="cat-card-count">51 Articles Today</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. FEATURED ARTICLES ("FEATURED ARTICLES" – 4 CARDS GRID)
+         ====================================================================== -->
+    <section id="featured-articles" class="section-spacing" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">In-Depth Reporting</span>
+            <h2 class="section-title">Featured Articles</h2>
+          </div>
+          <a href="#latest-news" class="section-more">Explore Archive →</a>
+        </div>
+
+        <div class="featured-grid">
+          <!-- Featured Card 1 -->
+          <article class="article-card">
+            <div class="article-card-img">
+              <img
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80"
+                alt="Microchip circuit wafer in cleanroom laboratory"
+              />
+              <span class="cat-pill navy">Technology</span>
+            </div>
+            <div class="article-card-body">
+              <h3 class="article-card-title">
+                Inside the Race to Build Photonic Chips That Cut Data Center Power in Half
+              </h3>
+              <p class="article-card-desc">
+                Optical interconnects are moving from research labs into commercial cloud clusters, promising ultra-low latency and cooler server farms.
+              </p>
+              <div class="article-card-footer">
+                <div class="byline-meta">
+                  <span>By <strong>Arjun Mehta</strong></span>
+                  <span>•</span>
+                  <span>Nov 28, 2026</span>
+                </div>
+                <div class="read-time-row">
+                  <span>⏱ 5 min read</span>
+                  <a href="#technology" class="read-more-link">Read More →</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured Card 2 -->
+          <article id="health" class="article-card">
+            <div class="article-card-img">
+              <img
+                src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=80"
+                alt="Medical researcher analyzing digital health diagnostics"
+              />
+              <span class="cat-pill">Health</span>
+            </div>
+            <div class="article-card-body">
+              <h3 class="article-card-title">
+                Preventive Cardiology Clinics Adopt Early Biomarker Screening Across Major Cities
+              </h3>
+              <p class="article-card-desc">
+                New longitudinal hospital data reveals how routine blood-panel diagnostics can detect cardiovascular risk years before symptoms appear.
+              </p>
+              <div class="article-card-footer">
+                <div class="byline-meta">
+                  <span>By <strong>Dr. Hannah Lin</strong></span>
+                  <span>•</span>
+                  <span>Nov 27, 2026</span>
+                </div>
+                <div class="read-time-row">
+                  <span>⏱ 4 min read</span>
+                  <a href="#latest-news" class="read-more-link">Read More →</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured Card 3 -->
+          <article id="entertainment" class="article-card">
+            <div class="article-card-img">
+              <img
+                src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=80"
+                alt="Cinema camera rig on an international film set"
+              />
+              <span class="cat-pill ink">Entertainment</span>
+            </div>
+            <div class="article-card-body">
+              <h3 class="article-card-title">
+                How Independent Regional Cinema Conquered Global Streaming Charts This Autumn
+              </h3>
+              <p class="article-card-desc">
+                Subtitled thrillers and restored classics from South Asia and Europe are drawing record weekend audiences worldwide.
+              </p>
+              <div class="article-card-footer">
+                <div class="byline-meta">
+                  <span>By <strong>Sofia Alvarez</strong></span>
+                  <span>•</span>
+                  <span>Nov 27, 2026</span>
+                </div>
+                <div class="read-time-row">
+                  <span>⏱ 6 min read</span>
+                  <a href="#latest-news" class="read-more-link">Read More →</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured Card 4 -->
+          <article class="article-card">
+            <div class="article-card-img">
+              <img
+                src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=700&q=80"
+                alt="Offshore wind turbines at golden hour"
+              />
+              <span class="cat-pill navy">Business</span>
+            </div>
+            <div class="article-card-body">
+              <h3 class="article-card-title">
+                Floating Offshore Wind Farms Unlock Deep-Water Energy Along Pacific Coastlines
+              </h3>
+              <p class="article-card-desc">
+                Engineering breakthroughs in anchored turbine platforms are turning previously unreachable ocean zones into gigawatt power hubs.
+              </p>
+              <div class="article-card-footer">
+                <div class="byline-meta">
+                  <span>By <strong>Priya Nair</strong></span>
+                  <span>•</span>
+                  <span>Nov 26, 2026</span>
+                </div>
+                <div class="read-time-row">
+                  <span>⏱ 7 min read</span>
+                  <a href="#latest-news" class="read-more-link">Read More →</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6, 7, 9, 10. TWO-COLUMN MAIN EDITORIAL CONTENT + STICKY SIDEBAR
+         ====================================================================== -->
+    <section class="section-spacing" style="padding-top: 10px;">
+      <div class="container editorial-two-col">
+        <!-- LEFT COLUMN: LATEST NEWS, TECH & INNOVATION, OPINIONS & EDITORIALS -->
+        <div class="main-news-column">
+          <!-- 6. LATEST NEWS SECTION (6 ARTICLES IN VERTICAL LIST) -->
+          <div id="latest-news">
+            <div class="section-head">
+              <div>
+                <span class="section-kicker">Chronological Wire</span>
+                <h2 class="section-title">Latest News</h2>
+              </div>
+              <span class="section-more">Updated Hourly</span>
+            </div>
+
+            <div class="latest-feed">
+              <!-- Latest 1 -->
+              <article class="latest-item">
+                <div class="latest-thumb">
+                  <img
+                    src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=500&q=80"
+                    alt="University campus library and students"
+                  />
+                </div>
+                <div class="latest-content">
+                  <span class="cat-pill navy">Education</span>
+                  <h3 class="latest-title">
+                    Global Universities Launch Dual-Degree Fellowships in Climate Science &amp; Urban Design
+                  </h3>
+                  <p class="latest-summary">
+                    Twelve partner institutions across four continents will offer tuition-free research tracks starting in the upcoming academic year.
+                  </p>
+                  <div class="byline-meta">
+                    <span>By <strong>Clara Bennett</strong></span>
+                    <span>•</span>
+                    <span>November 28, 2026</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Latest 2 -->
+              <article class="latest-item">
+                <div class="latest-thumb">
+                  <img
+                    src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=500&q=80"
+                    alt="International container port logistics hub"
+                  />
+                </div>
+                <div class="latest-content">
+                  <span class="cat-pill">Business</span>
+                  <h3 class="latest-title">
+                    Smart Maritime Ports Cut Cargo Turnaround Times by 32% Using Automated Cranes
+                  </h3>
+                  <p class="latest-summary">
+                    Digital twin scheduling software and electrified dockside logistics have eased seasonal shipping bottlenecks ahead of winter demand.
+                  </p>
+                  <div class="byline-meta">
+                    <span>By <strong>Priya Nair</strong></span>
+                    <span>•</span>
+                    <span>November 28, 2026</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Latest 3 -->
+              <article class="latest-item">
+                <div class="latest-thumb">
+                  <img
+                    src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=500&q=80"
+                    alt="Doctors reviewing clinical trial results"
+                  />
+                </div>
+                <div class="latest-content">
+                  <span class="cat-pill">Health</span>
+                  <h3 class="latest-title">
+                    Public Health Agencies Expand Mobile Tele-Diagnostic Vans to Rural Districts
+                  </h3>
+                  <p class="latest-summary">
+                    Equipped with portable ultrasound and rapid lab analyzers, the fleet has screened over 180,000 residents in its first six months.
+                  </p>
+                  <div class="byline-meta">
+                    <span>By <strong>Dr. Hannah Lin</strong></span>
+                    <span>•</span>
+                    <span>November 28, 2026</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Latest 4 -->
+              <article class="latest-item">
+                <div class="latest-thumb">
+                  <img
+                    src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=500&q=80"
+                    alt="Track and field sprinters on stadium lane"
+                  />
+                </div>
+                <div class="latest-content">
+                  <span class="cat-pill ink">Sports</span>
+                  <h3 class="latest-title">
+                    Athletics Federation Unveils High-Speed Indoor Grand Prix Calendar for Early 2027
+                  </h3>
+                  <p class="latest-summary">
+                    Olympic medalists headline six international stops featuring newly certified carbon-neutral arena tracks.
+                  </p>
+                  <div class="byline-meta">
+                    <span>By <strong>Devon Brooks</strong></span>
+                    <span>•</span>
+                    <span>November 27, 2026</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Latest 5 -->
+              <article class="latest-item">
+                <div class="latest-thumb">
+                  <img
+                    src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=500&q=80"
+                    alt="Diplomatic roundtable conference"
+                  />
+                </div>
+                <div class="latest-content">
+                  <span class="cat-pill navy">Politics</span>
+                  <h3 class="latest-title">
+                    Municipal Mayors Coalition Proposes High-Speed Regional Rail Bond Measure
+                  </h3>
+                  <p class="latest-summary">
+                    City leaders across 14 metropolitan corridors outline a joint financing blueprint to link regional airports and downtown hubs.
+                  </p>
+                  <div class="byline-meta">
+                    <span>By <strong>Marcus Sterling</strong></span>
+                    <span>•</span>
+                    <span>November 27, 2026</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Latest 6 -->
+              <article class="latest-item">
+                <div class="latest-thumb">
+                  <img
+                    src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=500&q=80"
+                    alt="Symphony orchestra and live concert hall stage"
+                  />
+                </div>
+                <div class="latest-content">
+                  <span class="cat-pill">Entertainment</span>
+                  <h3 class="latest-title">
+                    Historic Opera Houses Embrace Spatial Acoustic Architecture for Contemporary Tours
+                  </h3>
+                  <p class="latest-summary">
+                    Sound engineers blend 19th-century timber resonance with discreet digital arrays for sold-out global symphonic residencies.
+                  </p>
+                  <div class="byline-meta">
+                    <span>By <strong>Sofia Alvarez</strong></span>
+                    <span>•</span>
+                    <span>November 27, 2026</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- 9. TECHNOLOGY & INNOVATION NEWS (3 DEDICATED CARDS) -->
+          <div id="technology">
+            <div class="section-head">
+              <div>
+                <span class="section-kicker">Future Desk</span>
+                <h2 class="section-title">Technology &amp; Innovation</h2>
+              </div>
+              <a href="#featured-articles" class="section-more">More Tech →</a>
+            </div>
+
+            <div class="tech-grid">
+              <!-- Tech Card 1 -->
+              <article class="tech-card">
+                <div class="tech-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"
+                    alt="Earth orbital satellite communications network visualization"
+                  />
+                </div>
+                <div class="tech-card-body">
+                  <h3 class="tech-card-title">
+                    Low-Orbit Laser Satellites Deliver Gigabit Broadband to Remote Mountain Villages
+                  </h3>
+                  <p class="tech-card-desc">
+                    Optical inter-satellite links bypass terrestrial fiber gaps, connecting schools and clinics across rugged terrain.
+                  </p>
+                  <div class="tech-card-meta">By Arjun Mehta • Nov 28, 2026</div>
+                  <a href="#featured-articles" class="tech-read-link">Read More →</a>
+                </div>
+              </article>
+
+              <!-- Tech Card 2 -->
+              <article class="tech-card">
+                <div class="tech-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80"
+                    alt="Robotics engineer testing precision autonomous arm"
+                  />
+                </div>
+                <div class="tech-card-body">
+                  <h3 class="tech-card-title">
+                    Tactile Micro-Robotics Assist Surgeons in Sub-Millimeter Reconstructive Procedures
+                  </h3>
+                  <p class="tech-card-desc">
+                    Haptic feedback sensors allow operating teams to feel tissue resistance in real time during minimally invasive care.
+                  </p>
+                  <div class="tech-card-meta">By Dr. Hannah Lin • Nov 27, 2026</div>
+                  <a href="#featured-articles" class="tech-read-link">Read More →</a>
+                </div>
+              </article>
+
+              <!-- Tech Card 3 -->
+              <article class="tech-card">
+                <div class="tech-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80"
+                    alt="Next generation perovskite solar array field"
+                  />
+                </div>
+                <div class="tech-card-body">
+                  <h3 class="tech-card-title">
+                    Tandem Perovskite-Silicon Solar Cells Surpass 34% Commercial Efficiency Milestone
+                  </h3>
+                  <p class="tech-card-desc">
+                    Dual-layer photovoltaic panels capture a wider spectrum of sunlight while lowering rooftop installation costs.
+                  </p>
+                  <div class="tech-card-meta">By Arjun Mehta • Nov 26, 2026</div>
+                  <a href="#featured-articles" class="tech-read-link">Read More →</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- 10. OPINION & EDITORIAL SECTION -->
+          <div id="opinion" class="opinion-wrapper">
+            <div class="section-head">
+              <div>
+                <span class="section-kicker">Perspective &amp; Commentary</span>
+                <h2 class="section-title">Opinions &amp; Editorials</h2>
+              </div>
+              <a href="#journalists" class="section-more">Editorial Board →</a>
+            </div>
+
+            <div class="opinion-grid">
+              <!-- Editorial 1 -->
+              <article class="opinion-card">
+                <div class="opinion-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=600&q=80"
+                    alt="Walkable urban boulevard with trees and transit"
+                  />
+                </div>
+                <div class="opinion-body">
+                  <div class="opinion-quote-mark" aria-hidden="true">“</div>
+                  <h3 class="opinion-title">
+                    Why Mid-Sized Cities Are Becoming the True Engines of Livable Innovation
+                  </h3>
+                  <p class="opinion-desc">
+                    Shorter commutes, affordable housing stock, and regional universities are drawing talent away from overcrowded megacities.
+                  </p>
+                  <div class="opinion-author">Eleanor Vance • Editor-in-Chief</div>
+                </div>
+              </article>
+
+              <!-- Editorial 2 -->
+              <article class="opinion-card">
+                <div class="opinion-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=600&q=80"
+                    alt="Printed newspapers and morning coffee on desk"
+                  />
+                </div>
+                <div class="opinion-body">
+                  <div class="opinion-quote-mark" aria-hidden="true">“</div>
+                  <h3 class="opinion-title">
+                    The Case for Slow Journalism in an Era of Instant Algorithmic Headlines
+                  </h3>
+                  <p class="opinion-desc">
+                    Verified primary sourcing and on-the-ground reporting remain irreplaceable anchors for public trust.
+                  </p>
+                  <div class="opinion-author">Marcus Sterling • Senior Journalist</div>
+                </div>
+              </article>
+
+              <!-- Editorial 3 -->
+              <article class="opinion-card">
+                <div class="opinion-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80"
+                    alt="Modern sunlit architectural workspace"
+                  />
+                </div>
+                <div class="opinion-body">
+                  <div class="opinion-quote-mark" aria-hidden="true">“</div>
+                  <h3 class="opinion-title">
+                    Designing Digital Infrastructure That Puts Human Attention First
+                  </h3>
+                  <p class="opinion-desc">
+                    Calm, transparent software interfaces prove that technology can empower citizens without exhausting them.
+                  </p>
+                  <div class="opinion-author">Arjun Mehta • Technology Reporter</div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====================================================================
+             7. RIGHT SIDEBAR SECTION
+             ==================================================================== -->
+        <aside class="sidebar" aria-label="Editorial Sidebar">
+          <!-- Widget 1: Trending News (5 Popular Headlines with Thumbnails & Rank) -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">Trending News</h3>
+            <div class="trending-list">
+              <a href="#top-stories" class="trending-item">
+                <span class="trend-rank">01</span>
+                <img
+                  src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=200&q=80"
+                  alt="Geneva Summit thumbnail"
+                  class="trend-thumb"
+                />
+                <span class="trend-headline">64 Nations Ratify Geneva Clean-Grid &amp; Maritime Trade Compact</span>
+              </a>
+
+              <a href="#featured-articles" class="trending-item">
+                <span class="trend-rank">02</span>
+                <img
+                  src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=200&q=80"
+                  alt="Photonic chips thumbnail"
+                  class="trend-thumb"
+                />
+                <span class="trend-headline">Photonic Processors Cut Cloud Data Center Energy Use by 50%</span>
+              </a>
+
+              <a href="#top-stories" class="trending-item">
+                <span class="trend-rank">03</span>
+                <img
+                  src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=200&q=80"
+                  alt="Global markets thumbnail"
+                  class="trend-thumb"
+                />
+                <span class="trend-headline">Global Markets Rally as Industrial Output Exceeds Q4 Forecasts</span>
+              </a>
+
+              <a href="#featured-articles" class="trending-item">
+                <span class="trend-rank">04</span>
+                <img
+                  src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=200&q=80"
+                  alt="Cardiology screening thumbnail"
+                  class="trend-thumb"
+                />
+                <span class="trend-headline">Early Biomarker Screening Transforms Preventive Heart Care</span>
+              </a>
+
+              <a href="#top-stories" class="trending-item">
+                <span class="trend-rank">05</span>
+                <img
+                  src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=200&q=80"
+                  alt="Champions Cup thumbnail"
+                  class="trend-thumb"
+                />
+                <span class="trend-headline">Champions Cup Finalists Confirmed After Extra-Time Thriller</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Widget 2: Most Read Articles -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">Most Read Articles</h3>
+            <ul class="most-read-list">
+              <li>
+                <a href="#featured-articles" class="most-read-item">
+                  <span class="bullet-arrow">›</span>
+                  <span>How Floating Offshore Wind Turbines Are Reshaping Coastal Power Grids</span>
+                </a>
+              </li>
+              <li>
+                <a href="#latest-news" class="most-read-item">
+                  <span class="bullet-arrow">›</span>
+                  <span>Twelve Global Universities Announce Tuition-Free Climate Fellowships</span>
+                </a>
+              </li>
+              <li>
+                <a href="#technology" class="most-read-item">
+                  <span class="bullet-arrow">›</span>
+                  <span>Low-Orbit Laser Satellites Bring Gigabit Internet to Mountain Clinics</span>
+                </a>
+              </li>
+              <li>
+                <a href="#featured-articles" class="most-read-item">
+                  <span class="bullet-arrow">›</span>
+                  <span>Regional Cinema Breaks International Streaming Records This Autumn</span>
+                </a>
+              </li>
+              <li>
+                <a href="#opinion" class="most-read-item">
+                  <span class="bullet-arrow">›</span>
+                  <span>Editorial: Why Mid-Sized Cities Lead the Next Wave of Urban Innovation</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Widget 3: Popular Tags -->
+          <div class="sidebar-widget">
+            <h3 class="widget-title">Popular Tags</h3>
+            <div class="tags-cloud">
+              <a href="#politics" class="tag-pill">#Politics</a>
+              <a href="#technology" class="tag-pill">#Technology</a>
+              <a href="#world" class="tag-pill">#World</a>
+              <a href="#business" class="tag-pill">#Economy</a>
+              <a href="#sports" class="tag-pill">#Sports</a>
+              <a href="#entertainment" class="tag-pill">#Entertainment</a>
+            </div>
+          </div>
+
+          <!-- Widget 4: Sidebar Newsletter Subscription -->
+          <div class="sidebar-widget sidebar-newsletter">
+            <h3 class="widget-title">Morning Briefing</h3>
+            <p>
+              Get the top 5 essential stories delivered straight to your inbox every weekday at 7:00 AM.
+            </p>
+            <form action="#newsletter-banner" class="sidebar-form">
+              <input type="email" placeholder="Enter your email address" aria-label="Sidebar email address" required />
+              <button type="submit">Subscribe Free</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. AUTHOR INFORMATION SECTION ("MEET OUR JOURNALISTS")
+         ====================================================================== -->
+    <section id="journalists" class="section-spacing journalists-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Editorial Leadership</span>
+            <h2 class="section-title">Meet Our Journalists</h2>
+          </div>
+          <a href="#opinion" class="section-more">Read Columns →</a>
+        </div>
+
+        <div class="journalists-grid">
+          <!-- Journalist 1 -->
+          <article class="journalist-card">
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
+              alt="Eleanor Vance, Editor-in-Chief"
+              class="journalist-avatar"
+            />
+            <h3 class="journalist-name">Eleanor Vance</h3>
+            <span class="journalist-role">Editor-in-Chief</span>
+            <p class="journalist-bio">
+              Former foreign correspondent across Geneva and Brussels with 18 years covering international diplomacy, climate policy, and global trade accords.
+            </p>
+            <div class="journalist-socials">
+              <a href="#journalists" class="j-social-link" aria-label="Eleanor Vance on X">X / Twitter</a>
+              <a href="#journalists" class="j-social-link" aria-label="Eleanor Vance on LinkedIn">LinkedIn</a>
+            </div>
+          </article>
+
+          <!-- Journalist 2 -->
+          <article class="journalist-card">
+            <img
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+              alt="Marcus Sterling, Senior Journalist"
+              class="journalist-avatar"
+            />
+            <h3 class="journalist-name">Marcus Sterling</h3>
+            <span class="journalist-role">Senior Journalist</span>
+            <p class="journalist-bio">
+              Award-winning investigative and legislative reporter specializing in public infrastructure, fiscal policy, and municipal governance.
+            </p>
+            <div class="journalist-socials">
+              <a href="#journalists" class="j-social-link" aria-label="Marcus Sterling on X">X / Twitter</a>
+              <a href="#journalists" class="j-social-link" aria-label="Marcus Sterling on LinkedIn">LinkedIn</a>
+            </div>
+          </article>
+
+          <!-- Journalist 3 -->
+          <article class="journalist-card">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
+              alt="Arjun Mehta, Technology Reporter"
+              class="journalist-avatar"
+            />
+            <h3 class="journalist-name">Arjun Mehta</h3>
+            <span class="journalist-role">Technology Reporter</span>
+            <p class="journalist-bio">
+              Covers semiconductor architecture, clean-energy engineering, orbital communications, and the real-world impact of emerging science.
+            </p>
+            <div class="journalist-socials">
+              <a href="#journalists" class="j-social-link" aria-label="Arjun Mehta on X">X / Twitter</a>
+              <a href="#journalists" class="j-social-link" aria-label="Arjun Mehta on LinkedIn">LinkedIn</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         11. NEWSLETTER SUBSCRIPTION BANNER
+         ====================================================================== -->
+    <section id="newsletter-banner" class="newsletter-banner-section">
+      <div class="container">
+        <div class="newsletter-banner">
+          <div>
+            <span class="cat-pill" style="margin-bottom: 12px;">Daily Dispatch</span>
+            <h2>Stay Updated with NEWSWAVE</h2>
+            <p>
+              Join over 240,000 readers receiving our curated morning briefing, weekend magazine features, and breaking news alerts without clutter.
+            </p>
+          </div>
+
+          <form action="#home" class="banner-form-box">
+            <div class="banner-input-row">
+              <input
+                type="email"
+                placeholder="Enter your work or personal email..."
+                aria-label="Newsletter subscription email"
+                required
+              />
+              <button type="submit">Subscribe</button>
+            </div>
+            <span class="form-disclaimer">
+              Front-end newsletter preview • Zero spam, unsubscribe anytime with one click.
+            </span>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       12. FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand & Description -->
+        <div class="footer-brand">
+          <a href="#home" class="brand-logo">
+            <div class="logo-emblem" aria-hidden="true"><span>N</span></div>
+            <div class="brand-text">
+              <span class="brand-title">NEWS<em>WAVE</em></span>
+              <span class="brand-tagline">Your World, Your News</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            NEWSWAVE is an independent digital newspaper and international magazine committed to accurate, balanced, and deeply reported journalism across every continent.
+          </p>
+          <div class="footer-socials" aria-label="Social Media Links">
+            <a href="#home" class="footer-social-btn" aria-label="X Twitter">X</a>
+            <a href="#home" class="footer-social-btn" aria-label="Facebook">FB</a>
+            <a href="#home" class="footer-social-btn" aria-label="Instagram">IG</a>
+            <a href="#home" class="footer-social-btn" aria-label="LinkedIn">IN</a>
+            <a href="#home" class="footer-social-btn" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+
+        <!-- Quick Navigation Links -->
+        <div>
+          <h4 class="footer-col-title">Quick Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home Front Page</a></li>
+            <li><a href="#top-stories">Top Stories</a></li>
+            <li><a href="#featured-articles">Featured Articles</a></li>
+            <li><a href="#latest-news">Latest News Wire</a></li>
+            <li><a href="#opinion">Opinions &amp; Editorials</a></li>
+            <li><a href="#journalists">Meet Our Journalists</a></li>
+          </ul>
+        </div>
+
+        <!-- News Categories -->
+        <div>
+          <h4 class="footer-col-title">News Categories</h4>
+          <ul class="footer-links">
+            <li><a href="#world">World Affairs</a></li>
+            <li><a href="#politics">National &amp; Global Politics</a></li>
+            <li><a href="#technology">Technology &amp; Innovation</a></li>
+            <li><a href="#business">Business &amp; Markets</a></li>
+            <li><a href="#sports">International Sports</a></li>
+            <li><a href="#health">Health &amp; Science</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Information -->
+        <div>
+          <h4 class="footer-col-title">Newsroom Contact</h4>
+          <ul class="footer-contact-list">
+            <li><strong>Headquarters:</strong> 450 Media Plaza, Suite 900, New York, NY 10036</li>
+            <li><strong>Editorial Desk:</strong> editor@newswave-portal.com</li>
+            <li><strong>News Tips:</strong> +1 (212) 555-0194</li>
+            <li><strong>Hours:</strong> 24/7 Global Newsroom Coverage</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 NEWSWAVE – Your World, Your News. All Rights Reserved.</span>
+        <div class="footer-legal">
+          <a href="#home">Privacy Policy</a>
+          <a href="#home">Terms and Conditions</a>
+          <a href="#home">Editorial Standards</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
